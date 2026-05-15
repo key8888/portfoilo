@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8" />
+    <title>My Portfolio</title>
+    <meta name="description" content="Webエンジニアのポートフォリオサイトです。スキルや制作実績を掲載しています。" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Philosopher&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <div class="cover cover-home">
+        <header class="page-header wrapper">
+            <h1 class="align-center">
+                <a href="index.html" class="logo-text font-english">My Portfolio</a>
+            </h1>
+            <nav>
+                <ul class="main-nav font-english">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="works.html">Works</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+        </header>
+        <h2 class="page-title font-english">成長するエンジニア</h2>
+    </div>
+
+    <script>
+        function show() {
+            const portfolio = [
+                "----------------------------------\n\n",
+                "1.ベーシック電卓アプリ\n",
+                "2.四則計算補助システム\n",
+                "3.My Portfolio\n",
+                "4.Java100本ノック\n",
+                "5.その他、現在進行中のプロジェクト多数...",
+                "\n\n----------------------------------",
+            ];
+
+
+            // portfolio配列の内容を結合して表示
+            const portfolioText = portfolio.join("");
+            alert(portfolioText);
+            alert("どうですか？あなたの感想を聞かせてください！");
+            // ユーザーからの感想を取得
+            let 感想 = prompt("感想を入力してください:");
+            if (感想) {
+                fetch("https://script.google.com/macros/s/AKfycbz7a0oB0tXyhh2o7S2FH5M5QaNc2N3EhgOkCvjSo179omtGpcofFESl_66jIn1b6ZixbA/exec", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        thought: 感想
+                    })
+                });
+                alert("ありがとうございます！\nこれからは一人前のエンジニアになれるように頑張りたいと思います！");
+            } else {
+                alert("感想が入力されませんでした。( ;∀;)");
+            }
+            // 取得した感想をdisplay-thoughtsに表示
+            document.getElementById("display-thoughts").textContent = "あなたの感想: " + 感想;
+        }
+    </script>
+
+    <section class="about">
+        <h3 class="heading-large font-english">About Me</h3>
+        <p>
+            2026年入社のエンジニアです。Java、SQLなどを学習中です。常に成長と挑戦を心がけています。これまでに、ウェブ開発のプロジェクトに携わった経験があり、フロントエンドとバックエンドの両方を学んでいます。趣味はプログラミングと読書で、新しい技術を積極的に取り入れています。将来的には、AIや機械学習の分野にも挑戦したいと考えています。
+        </p>
+        <div class="align-center">
+            <a class="btn" href="#" onclick="show(); return false;">制作実績を見る</a>
+        </div>
+        <p id="display-thoughts"></p>
+    </section>
+
+    <footer class="page-footer">
+        <h3 class="heading-large font-english">Contact & Info</h3>
+        <table class="info">
+            <tr>
+                <th>Email</th>
+                <td>helloworld@hello.com</td>
+            </tr>
+            <tr>
+                <th>GitHub</th>
+                <td><a href="https://github.com/key8888">@key8888</a></td>
+            </tr>
+        </table>
+        <div class="copyright">
+            <small>&copy; 2026 My Portfolio</small>
+        </div>
+    </footer>
+</body>
+
+</html>
